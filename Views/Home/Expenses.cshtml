@@ -1,0 +1,183 @@
+@using System.Globalization
+@using ExpenseTracker.ViewModels
+@{
+    ViewData["Title"] = "Expenses";
+}
+@model ExpensesIndexViewModel
+
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+    <div>
+        <h1 class="h3 fw-bold mb-1">Expenses</h1>
+        <div class="small-muted">Filter your spending and keep track of totals.</div>
+    </div>
+
+    <a asp-controller="Home" asp-action="CreateEditExpense" class="btn btn-primary">
+        <i class="bi bi-plus-circle me-1"></i>Add Expense
+    </a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card app-card p-3">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <div class="small-muted">Total (filtered)</div>
+                    <div class="h4 fw-bold mb-0">@Model.TotalAmount.ToString("N2", CultureInfo.InvariantCulture) ৳</div>
+                </div>
+                <i class="bi bi-cash-coin fs-2"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card app-card p-3">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <div class="small-muted">This month (all)</div>
+                    <div class="h4 fw-bold mb-0">@Model.ThisMonthAmount.ToString("N2", CultureInfo.InvariantCulture) ৳</div>
+                </div>
+                <i class="bi bi-calendar3 fs-2"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card app-card p-3">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <div class="small-muted">Entries (filtered)</div>
+                    <div class="h4 fw-bold mb-0">@Model.Expenses.Count</div>
+                </div>
+                <i class="bi bi-list-check fs-2"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card app-card p-3 p-md-4 mb-4">
+    <form method="get" class="row g-2 align-items-end">
+        <div class="col-sm-6 col-md-3">
+            <label class="form-label small-muted">From</label>
+            <input class="form-control" type="date" name="from" value="@(Model.From?.ToString("yyyy-MM-dd"))" />
+        </div>
+        <div class="col-sm-6 col-md-3">
+            <label class="form-label small-muted">To</label>
+            <input class="form-control" type="date" name="to" value="@(Model.To?.ToString("yyyy-MM-dd"))" />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label small-muted">Category</label>
+            <select class="form-select" name="category">
+                <option value="">All</option>
+                @foreach (var c in Enum.GetValues<ExpenseCategory>())
+                {
+                    <option value="@c" selected="@(Model.Category == c)">
+                        @c
+                    </option>
+                }
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label small-muted">Search</label>
+            <input class="form-control" name="search" value="@Model.Search" placeholder="Title/notes..." />
+        </div>
+        <div class="col-12 d-flex gap-2 mt-2">
+            <button class="btn btn-outline-primary" type="submit">
+                <i class="bi bi-funnel me-1"></i>Apply filters
+            </button>
+            <a class="btn btn-outline-secondary" asp-action="Expenses">
+                Reset
+            </a>
+        </div>
+    </form>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-8">
+        <div class="card app-card p-3 p-md-4">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h2 class="h5 fw-semibold mb-0">Recent expenses</h2>
+                <span class="small-muted">Sorted by date</span>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table align-middle table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th style="width: 110px;">Date</th>
+                            <th>Title</th>
+                            <th style="width: 120px;">Category</th>
+                            <th style="width: 120px;" class="text-end">Amount</th>
+                            <th style="width: 140px;" class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (!Model.Expenses.Any())
+                        {
+                            <tr>
+                                <td colspan="5" class="text-center py-5 small-muted">
+                                    No expenses found. Try changing filters or add a new expense.
+                                </td>
+                            </tr>
+                        }
+                        else
+                        {
+                            foreach (var e in Model.Expenses)
+                            {
+                                <tr>
+                                    <td>@e.Date.ToString("yyyy-MM-dd")</td>
+                                    <td>
+                                        <div class="fw-semibold">@(!string.IsNullOrWhiteSpace(e.Title) ? e.Title : "—")</div>
+                                        @if (!string.IsNullOrWhiteSpace(e.Notes))
+                                        {
+                                            <div class="small-muted small">@e.Notes</div>
+                                        }
+                                    </td>
+                                    <td>
+                                        <span class="badge badge-soft">@e.Category</span>
+                                    </td>
+                                    <td class="text-end fw-semibold">@e.Amount.ToString("N2", CultureInfo.InvariantCulture) ৳</td>
+                                    <td class="text-end">
+                                        <a class="btn btn-sm btn-outline-secondary" asp-action="CreateEditExpense" asp-route-id="@e.Id">
+                                            <i class="bi bi-pencil-square"></i>
+                                        </a>
+
+                                        <form asp-action="DeleteExpense" method="post" class="d-inline"
+                                              data-confirm="delete" data-title="@(!string.IsNullOrWhiteSpace(e.Title) ? e.Title : "this expense")">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="id" value="@e.Id" />
+                                            <button class="btn btn-sm btn-outline-danger" type="submit">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card app-card p-3 p-md-4">
+            <h2 class="h5 fw-semibold mb-2">By category (filtered)</h2>
+            <div class="small-muted mb-3">Quick breakdown based on current filters.</div>
+
+            @if (Model.CategoryTotals.Count == 0)
+            {
+                <div class="small-muted">Nothing to show yet.</div>
+            }
+            else
+            {
+                <ul class="list-group list-group-flush">
+                    @foreach (var kv in Model.CategoryTotals)
+                    {
+                        <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                            <span>@kv.Key</span>
+                            <span class="fw-semibold">@kv.Value.ToString("N2", CultureInfo.InvariantCulture) ৳</span>
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
+    </div>
+</div>

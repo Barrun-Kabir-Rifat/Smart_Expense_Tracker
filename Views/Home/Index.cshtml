@@ -1,0 +1,112 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4 align-items-start">
+
+            <!-- Main -->
+            <div class="col-lg-8">
+                <div class="p-4 p-md-5 rounded-4 bg-white shadow-sm border">
+
+                    <h1 class="display-5 fw-bold mb-3">
+                        Track expenses easily.
+                    </h1>
+
+                    <p class="lead text-secondary mb-4" style="max-width: 60ch;">
+                        A lightweight Expense Tracker built with ASP.NET Core MVC.
+                        Add expenses, filter by date/category, and see totals instantly.
+                    </p>
+
+                    <div class="d-flex flex-wrap gap-2 mb-4">
+                        <a asp-controller="Home" asp-action="Expenses" class="btn btn-primary">
+                            <i class="bi bi-speedometer2 me-1"></i>Open Dashboard
+                        </a>
+                        <a asp-controller="Home" asp-action="CreateEditExpense" class="btn btn-outline-secondary">
+                            <i class="bi bi-plus-circle me-1"></i>Add Expense
+                        </a>
+                    </div>
+
+                    <hr class="my-4" />
+
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <div class="h-100 p-3 rounded-3 border bg-light">
+                                <div class="d-flex align-items-center gap-2 mb-2">
+                                    <i class="bi bi-lightning-charge fs-4"></i>
+                                    <h6 class="mb-0 fw-semibold">Fast & simple</h6>
+                                </div>
+                                <p class="text-secondary mb-0 small">
+                                    Add amount + date + category in seconds.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="h-100 p-3 rounded-3 border bg-light">
+                                <div class="d-flex align-items-center gap-2 mb-2">
+                                    <i class="bi bi-funnel fs-4"></i>
+                                    <h6 class="mb-0 fw-semibold">Smart filters</h6>
+                                </div>
+                                <p class="text-secondary mb-0 small">
+                                    Filter by date range, category, and search keywords.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="h-100 p-3 rounded-3 border bg-light">
+                                <div class="d-flex align-items-center gap-2 mb-2">
+                                    <i class="bi bi-database fs-4"></i>
+                                    <h6 class="mb-0 fw-semibold">No setup</h6>
+                                </div>
+                                <p class="text-secondary mb-0 small">
+                                    EF Core InMemory DB — runs instantly.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="col-lg-4">
+                <div class="p-4 rounded-4 bg-white shadow-sm border">
+                    <h5 class="fw-bold mb-3">Quick start</h5>
+
+                    <ol class="mb-3 text-secondary">
+                        <li class="mb-2">
+                            Go to <span class="badge bg-light text-dark border">Dashboard</span>
+                        </li>
+                        <li class="mb-2">
+                            Click <span class="badge bg-light text-dark border">Add Expense</span>
+                        </li>
+                        <li>
+                            Use filters to explore your spending.
+                        </li>
+                        <li>
+                            Use Reports to see monthly Expenses.
+                        </li>
+
+                    </ol>
+
+                    <div class="d-grid gap-2">
+                        <a class="btn btn-outline-primary" asp-controller="Home" asp-action="Expenses">
+                            <i class="bi bi-arrow-right-circle me-2"></i> Open dashboard
+                        </a>
+                        <a class="btn btn-outline-secondary" asp-controller="Home" asp-action="CreateEditExpense">
+                            <i class="bi bi-plus-circle me-2"></i> Add first expense
+                        </a>
+                    </div>
+
+                    <div class="mt-3 small text-secondary">
+                        Tip: Start with 5–10 expenses, then filter by category to see patterns.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>

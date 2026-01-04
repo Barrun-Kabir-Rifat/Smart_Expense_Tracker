@@ -1,0 +1,62 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html { font-size: 16px; }
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 70px;
+  background: radial-gradient(1200px circle at 15% 10%, rgba(37,140,251,0.10), transparent 40%),
+              radial-gradient(1000px circle at 90% 0%, rgba(111,66,193,0.10), transparent 45%),
+              #f8fafc;
+}
+
+.app-nav {
+  background: linear-gradient(90deg, #0f172a, #1e293b);
+}
+
+.card.app-card {
+  border: 0;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(2, 6, 23, 0.08);
+}
+
+.table thead th {
+  font-weight: 600;
+}
+
+.badge-soft {
+  background: rgba(37, 140, 251, 0.12);
+  color: #0b5ed7;
+  border: 1px solid rgba(37, 140, 251, 0.20);
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-select:focus {
+  box-shadow: 0 0 0 0.1rem #fff, 0 0 0 0.25rem rgba(37, 140, 251, 0.25);
+}
+
+.small-muted {
+  color: #64748b;
+}
+
+
+.card img {
+    height: 260px;
+    object-fit: cover;
+}
+
+.card {
+    border-radius: 1rem;
+}
+
+.card-img-top {
+    border-top-left-radius: 1rem;
+    border-top-right-radius: 1rem;
+}

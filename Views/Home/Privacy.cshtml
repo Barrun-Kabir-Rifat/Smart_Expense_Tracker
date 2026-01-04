@@ -1,0 +1,71 @@
+﻿@{
+    ViewData["Title"] = "Privacy Policy";
+}
+
+<section class="py-5">
+    <div class="container" style="max-width: 850px;">
+        <h1 class="fw-bold mb-4">@ViewData["Title"]</h1>
+
+        <p class="text-secondary">
+            Your privacy is important to us. This Privacy Policy explains how this Expense Tracker
+            application handles your information.
+        </p>
+
+        <hr class="my-4" />
+
+        <h5 class="fw-semibold">1. Information We Collect</h5>
+        <p class="text-secondary">
+            This application does <strong>not</strong> collect personal information such as names,
+            email addresses, or login credentials.
+            Any expense data you enter (amount, category, date, notes) is stored temporarily
+            in memory for demonstration purposes only.
+        </p>
+
+        <h5 class="fw-semibold mt-4">2. How Your Data Is Used</h5>
+        <p class="text-secondary">
+            The expense data you enter is used solely to display summaries, charts, and filters
+            within the application. The data helps you understand spending patterns during
+            your current session.
+        </p>
+
+        <h5 class="fw-semibold mt-4">3. Data Storage</h5>
+        <p class="text-secondary">
+            This application uses <strong>EF Core InMemory Database</strong>.
+            Data is not persisted and will be lost when the application restarts.
+            No data is stored on external servers or third-party services.
+        </p>
+
+        <h5 class="fw-semibold mt-4">4. Cookies & Tracking</h5>
+        <p class="text-secondary">
+            This application does not use cookies, analytics, or tracking technologies.
+        </p>
+
+        <h5 class="fw-semibold mt-4">5. Third-Party Services</h5>
+        <p class="text-secondary">
+            The application does not share data with third parties.
+            All processing happens locally within the application.
+        </p>
+
+        <h5 class="fw-semibold mt-4">6. Data Security</h5>
+        <p class="text-secondary">
+            While this is a demo application, reasonable care has been taken to follow
+            standard development practices. However, no system can be guaranteed
+            to be completely secure.
+        </p>
+
+        <h5 class="fw-semibold mt-4">7. Changes to This Policy</h5>
+        <p class="text-secondary">
+            This Privacy Policy may be updated to reflect changes in the application.
+            Any updates will be posted on this page.
+        </p>
+
+        <h5 class="fw-semibold mt-4">8. Contact</h5>
+        <p class="text-secondary">
+            If you have questions about this Privacy Policy, please contact the project maintainers through this mail rkrifat048@gmail.com .
+        </p>
+
+        <div class="mt-5 small text-muted">
+            Last updated: @DateTime.Now.ToString("MMMM yyyy")
+        </div>
+    </div>
+</section>

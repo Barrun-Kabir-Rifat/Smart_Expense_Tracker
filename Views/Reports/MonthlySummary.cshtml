@@ -1,0 +1,121 @@
+@model ExpenseTracker.ViewModels.MonthlySummaryViewModel
+@using System.Text.Json
+
+@{
+    ViewData["Title"] = "Monthly Summary";
+    var labelsJson = JsonSerializer.Serialize(Model.Labels);
+    var totalsJson = JsonSerializer.Serialize(Model.Totals);
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div>
+        <h1 class="h3 fw-bold mb-1">Monthly Summary</h1>
+        <div class="text-secondary">A quick view of your spending by month (Year: <span class="fw-semibold">@Model.Year</span>).</div>
+    </div>
+
+    <form class="d-flex gap-2" asp-controller="Reports" asp-action="MonthlySummary" method="get">
+        <select class="form-select" name="year" style="max-width: 160px;">
+            @for (var y = DateTime.Today.Year - 3; y <= DateTime.Today.Year + 1; y++)
+            {
+                <option value="@y" selected="@(y == Model.Year)">@y</option>
+            }
+        </select>
+        <button class="btn btn-outline-secondary" type="submit">
+            <i class="bi bi-arrow-repeat me-1"></i>Load
+        </button>
+    </form>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <h2 class="h6 fw-semibold mb-0">Spending by month</h2>
+                    <span class="badge bg-light text-dark border">
+                        Total: ৳ @Model.TotalYear.ToString("N2")
+                    </span>
+                </div>
+
+                <canvas id="monthlyChart" height="120"></canvas>
+                <div class="small text-secondary mt-2">
+                    Highest month: <span class="fw-semibold">@Model.BestMonthLabel</span> (৳ @Model.BestMonthAmount.ToString("N2")).
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h2 class="h6 fw-semibold mb-3">Month breakdown</h2>
+                <div class="table-responsive">
+                    <table class="table table-sm align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Month</th>
+                                <th class="text-end">Total (৳)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (int i = 0; i < Model.Labels.Count; i++)
+                            {
+                                <tr>
+                                    <td>@Model.Labels[i]</td>
+                                    <td class="text-end">@Model.Totals[i].ToString("N2")</td>
+                                </tr>
+                            }
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <th>Total</th>
+                                <th class="text-end">@Model.TotalYear.ToString("N2")</th>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script>
+        const labels = @Html.Raw(labelsJson);
+        const totals = @Html.Raw(totalsJson);
+
+        const ctx = document.getElementById('monthlyChart');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels,
+                datasets: [{
+                    label: 'Total (৳)',
+                    data: totals,
+                    borderWidth: 1,
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: (c) => ` ৳ ${Number(c.raw ?? 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: (v) => `৳ ${Number(v).toLocaleString()}`
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+}
